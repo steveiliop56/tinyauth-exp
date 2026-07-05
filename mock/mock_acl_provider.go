@@ -1,4 +1,4 @@
-package main
+package mock
 
 import (
 	"strings"
@@ -7,12 +7,16 @@ import (
 )
 
 type MockACLProvider struct {
-	apps map[string]model.App
+	apps  map[string]model.App
+	name  string
+	type_ model.ACLType
 }
 
-func NewMockACLProvider(apps map[string]model.App) *MockACLProvider {
+func NewMockACLProvider(apps map[string]model.App, name string, type_ model.ACLType) *MockACLProvider {
 	return &MockACLProvider{
-		apps: apps,
+		apps:  apps,
+		name:  name,
+		type_: type_,
 	}
 }
 
@@ -23,7 +27,7 @@ func (p *MockACLProvider) GetApp(domain string) (*model.App, error) {
 		if app.Config.Domain == domain {
 			return &app, nil
 		}
-		if strings.HasPrefix(domain, name) {
+		if strings.HasPrefix(domain, name+".") {
 			appByName = &app
 		}
 	}
@@ -32,9 +36,9 @@ func (p *MockACLProvider) GetApp(domain string) (*model.App, error) {
 }
 
 func (p *MockACLProvider) GetType() model.ACLType {
-	return model.ACLType_Static
+	return p.type_
 }
 
 func (p *MockACLProvider) GetName() string {
-	return "mock"
+	return p.name
 }

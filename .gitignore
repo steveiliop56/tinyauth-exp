@@ -1,2 +1,8 @@
 # jetbrains
 /.idea/
+
+# plugin bin
+/plugin/provider
+
+# main bin
+/main
